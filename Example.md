@@ -103,7 +103,7 @@ The syntax of the `D3ESplitData.py` is as follows:
 
 where `n` is a number of genes to put in a single file. For example, if your input file has 22000 genes, setting `n` to 2000 would create 11 files with 2000 genes in each.
 
-_****Warning: D3ESplitData.py will normalise the data as it reads through your input file. Therefore when running D3ECmd.py set -n flag to 0.****_
+_Warning: D3ESplitData.py will normalise the data as it reads through your input file. Therefore when running D3ECmd.py set -n flag to 0._
 
 `D3EMergeOutput.py` has the following syntax:
 
