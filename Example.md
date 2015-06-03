@@ -2,7 +2,7 @@
 
 An input file should be a tab-separated read-count table, where rows correspond to genes, and columns correspond to individual cells. The file should have a header with cell labels.
 
-For our example we will use mES cell data [1] for cells in different cell cycle stages. Example file can be found <a href="http://example.com/" target="_blank">here</a>. The top three lines of the file are:
+For our example we will use mES cell data [1] for cells in different cell cycle stages. Example file can be found <a href="https://github.com/hemberg-lab/D3E/blob/master/example.txt" target="_blank">here</a>. The top three lines of the file are:
 
 ```
 GeneID	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G1	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M	G2M
