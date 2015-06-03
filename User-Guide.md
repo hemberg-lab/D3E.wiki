@@ -47,3 +47,15 @@ D<sup3</sup> uses one of the following distribution comparison tests, specified 
 - Mode 0: Cramer-von Mises test 
 - Mode 1: Kolmogorov-Smirnov test
 - Mode 2: Anderson-Darling test
+
+## Output
+
+D<sup>3</sup>E produces a tabe as an output with the following columns:
+
+- Gene id : ID of a gene, that matches ID in the input file.
+- a, b, g : Parameter values of a fitted model.
+- gof : Goodness of model fit.
+- s, f, d : Average burst size, expression frequency and duty cycle of a gene.
+- Rs, Rf, Rd : Log2 fold-change of the corresponding parameters.
+- p-value : p-value for a null-hypothesis, that two genes are not differentially expressed.
+- μ, cv : mean and coefficient of variation of a gene expression in a corresponding cell type.
