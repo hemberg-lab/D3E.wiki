@@ -108,3 +108,5 @@ _Warning: D3ESplitData.py will normalise the data as it reads through your input
 ### D3EMergeOutput.py
 
 `python D3EMergeOutput.py inputDir outputFile label1 label2`
+
+[1] Computational analysis of cell-to-cell heterogeneity in single-cell RNA-sequencing data reveals hidden subpopulations of cells. Florian Buettner, Kedar N Natarajan, F Paolo Casale, Valentina Proserpio, Antonio Scialdone, Fabian J Theis, Sarah A Teichmann, John C Marioni & Oliver Stegle. http://www.nature.com/nbt/journal/v33/n2/full/nbt.3102.html Volume 33 No 2:155 - 160 (2015), Europe PMC 25599176
