@@ -25,3 +25,37 @@ A control file can be created by using `makeControl.py` which has the following 
 ```
 python makeControl inputFile outputFile label
 ```
+
+Hence in our case we run:
+
+```
+python makeControl example.txt example_control.txt G1
+```
+
+which creates an `example_control.txt` by splitting `G1` sample into `G1_1` and `G1_2`:
+
+```
+GeneID	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_1	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2	G1_2
+ENSMUSG00000000088	317	419	396	39	466	159	343	280	506	124	57	420	142	30	246	316	227	73	34	71	124	257	426	84	52	78	27	87	25	131	11	13	12	126	59	204	30	49	55	15	62	106	79	70	294	21	61	27	100	24
+ENSMUSG00000000740	404	327	334	47	336	132	690	592	584	234	568	327	546	260	290	455	365	264	198	225	258	556	1097	265	205	272	120	163	183	338	75	92	143	324	262	813	266	48	273	48	436	342	351	125	330	136	94	72	442	98
+```
+
+## Running D<sup>3</sup>E
+
+We can now run D3ECmd.py. In this case we will use Cramer-von Mises test for comparing the samples (-test 0) and Bayesian method for fitting parameters (-m 1), which is a default. We will also keep all zeros (-z 0) and perform normalisation before the analysis (-n 1), which is also a default.
+
+Run the following command:
+
+```
+python D3ECmd.py example.txt example.out G1 G2M -m 1 -t 0 -z 0 -n 1 -v
+```
+
+It will create an `example.out` file:
+
+```
+#GeneID	a1	b1	g1	GOF1		a2	b2	g2	GOF2		s1	f1	d1		s2	f2	d2		Rs	Rf	Rd		p-value		mu1	cv1		mu2	cv2
+
+ENSMUSG00000000088		1.0229	14.0400	3244.6446	4.2200e-01		3.7867	35.9032	1986.1307	4.5800e-01		241.9102	0.9512	0.0701		57.5835	3.4196	0.0969		-2.0707	1.8460	0.4667	0.0000e+00	0.0000e+00	0.0000e+00		9.7200e-03		215.5876	1.3181		191.0682	0.5228
+ENSMUSG00000000740		2.8112	91.6544	14341.6516	3.8300e-01		7.5930	211.1776	11197.9925	3.7400e-01		162.3343	2.7251	0.0302		54.7068	7.3122	0.0359		-1.5692	1.4240	0.2517	0.0000e+00	0.0000e+00	0.0000e+00		2.4100e-01		428.9009	0.6448		388.0428	0.3978
+ENSMUSG00000001403		1.5735	88.4500	37323.2370	1.1800e-01		2.8360	42.6517	20635.5373	1.1300e-01		442.5048	1.5454	0.0177		504.1417	2.6601	0.0628		0.1881	0.7835	1.8258	4.9700e-24	0.0000e+00	0.0000e+00		5.6100e-07		653.8042	0.9073		1287.4232	0.6874
+```
