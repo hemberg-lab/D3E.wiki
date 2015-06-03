@@ -92,3 +92,19 @@ ENSMUSG00000001403		1.5735	88.4500	37323.2370	1.1800e-01		2.8360	42.6517	20635.5
 ENSMUSG00000002257		0.5495	5.8994	21.0865	6.6400e-06		0.3153	2.3532	101.1578	2.0700e-02		3.9528	0.4971	0.0947		48.1198	0.2748	0.1291		3.6057	-0.8551	0.4468	0.0000e+00	0.0000e+00	0.0000e+00		3.3800e-05		1.5800	3.8194		10.5471	2.1258
 ENSMUSG00000005397		0.3901	4.1308	4503.5715	3.5500e-01		1.1843	16.5705	9662.6748	2.4900e-02		1167.0794	0.3549	0.0907		612.8199	1.1036	0.0681		-0.9294	1.6367	-0.4138	0.0000e+00	0.0000e+00	0.0000e+00		4.6500e-05		381.1299	1.6143		628.2767	1.2415
 ```
+
+## Parallel Processing
+
+Currently D<sup>3</sup>E does't support multithreading, but the running time can be decreased by splitting an input file into a set of files and running analysis in parallel. There are two files in D<sup>3</sup>E folder for providing assistance: `D3ESplitData.py`, which splits an input file and `D3EMergeOutput.py` for merging a set of output files together.
+
+The syntax of the `D3ESplitData.py` is as follows:
+
+'python D3ESplitData.py inputFile label1 label2 outputDir n'
+
+where `n` is a number of genes to put in a single file. For example, if your input file has 22000 genes, setting `n` to 2000 would create 11 files with 2000 genes in each.
+
+_****Warning: D3ESplitData.py will normalise the data as it reads through your input file. Therefore when running D3ECmd.py set -n flag to 0.****_
+
+`D3EMergeOutput.py` has the following syntax:
+
+'python D3EMergeOutput.py inputDir outputFile label1 label2'
