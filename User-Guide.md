@@ -8,8 +8,8 @@ python D3ECmd.py InputFile OutputFile Label1 Label2 [-h] [-m {0,1}] [-t {0,1,2}]
 
 **Mandatory arguments:**
 
-- InputFile : a path to the read-count table
-- OutputFile : a path to the output file
+- InputFile : path to the read-count table
+- OutputFile : path to the output file
 - Label1 : a common label for the cells of the first type
 - Label2 : a common label for the cells of the second type
 
@@ -17,8 +17,8 @@ python D3ECmd.py InputFile OutputFile Label1 Label2 [-h] [-m {0,1}] [-t {0,1,2}]
 
 - -m (--mode) : run mode (default = 1)
 - -test (--test) : test for distribution comparison
-- -z (--removeZeos) : if -z is set to 1, all zero enties in the read-count table will be removed prior to analysis (default = 0)
-- -n (--normalise) : if -n is set to 1, a normalisation routine will be performed before analysis (default = 1)
+- -z (--removeZeros) : if -z is set to 1, all zero entities in the read-count table will be removed prior to analysis (default = 0)
+- -n (--normalise) : if -n is set to 1, a normalization routine will be performed before analysis (default = 1)
 - -v (--verbose) : run in verbose mode (default) 
 
 ##Input File Format
@@ -53,9 +53,9 @@ D<sup3</sup> uses one of the following distribution comparison tests, specified 
 D<sup>3</sup>E produces a tabe as an output with the following columns:
 
 - Gene id : ID of a gene, that matches ID in the input file.
-- a, b, g : Parameter values of a fitted model.
-- gof : Goodness of model fit.
+- a, b, g : Parameter values of the fitted transcriptional bursting model.
+- gof : Goodness of transcriptional bursting model fit.
 - s, f, d : Average burst size, expression frequency and duty cycle of a gene.
 - Rs, Rf, Rd : Log2 fold-change of the corresponding parameters.
-- p-value : p-value for a null-hypothesis, that two genes are not differentially expressed.
-- μ, cv : mean and coefficient of variation of a gene expression in a corresponding cell type.
+- p-value : p-value for the null-hypothesis, that two genes are not differentially expressed.
+- μ, cv : mean and coefficient of variation of the expression level in each corresponding cell type.
