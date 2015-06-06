@@ -18,7 +18,7 @@ _Note: Input file can have more than two samples (labels) of cells._
 
 ## Preparing a control file
 
-Control file is used to establish a significance level for the analysis. The idea is to split one of the cell samples into two and perform the analysis. The lowest p-value from analysis of a split sample will give a threshold that correspond to a biological variation within a sample. Therefore, during analysis all genes with a p-value significantly smaller than the threshold can be considered differentially expressed (DE).
+The control file is used to establish a significance level for the analysis. The idea is to split one of the cell samples into two and perform the analysis on the split sample which constitutes a negative control. The lowest p-value from analysis of the split sample will give a threshold that corresponds to the biological variation within a sample. Therefore, during analysis all genes with a p-value significantly smaller than the threshold can be considered differentially expressed (DE).
 
 A control file can be created by using `makeControl.py` which has the following syntax: 
 
@@ -42,7 +42,7 @@ ENSMUSG00000000740	404	327	334	47	336	132	690	592	584	234	568	327	546	260	290	45
 
 ## Running D<sup>3</sup>E
 
-We can now run D3ECmd.py. In this case we will use Cramer-von Mises test for comparing the samples (-test 0) and Bayesian method for fitting parameters (-m 1), which is a default. We will also keep all zeros (-z 0) and perform normalisation before the analysis (-n 1), which is also a default.
+We can now run D3ECmd.py. In this case we will use the Cramer-von Mises test for comparing the samples (-test 0) and the Bayesian method for fitting parameters (-m 1), which is the default. We will also keep all zeros (-z 0) and perform normalization before the analysis (-n 1), which is also a default.
 
 Run the following command:
 
@@ -61,7 +61,7 @@ ENSMUSG00000001403		1.5735	88.4500	37323.2370	1.1800e-01		2.8360	42.6517	20635.5
 ...
 ```
 
-Repeat the same for the control file:
+Repeating the same for the control file:
 
 ```
 python D3ECmd.py example_control.txt example_control.out G1_1 G1_2 -m 1 -t 0 -z 0 -n 1 -v
@@ -69,7 +69,7 @@ python D3ECmd.py example_control.txt example_control.out G1_1 G1_2 -m 1 -t 0 -z 
 
 ## Filtering DE genes
 
-We can now establish a threshold for DE genes and filter those which are below the threshold by running D3EAnalysis.py that has the following syntax:
+We can now establish a threshold for DE genes and filter those which are below the threshold by running D3EAnalysis.py which has the following syntax:
 
 ```
 python D3EAnalyse.py testFileOutput controlFileOutput deOutputFile k
@@ -95,7 +95,7 @@ ENSMUSG00000005397		0.3901	4.1308	4503.5715	3.5500e-01		1.1843	16.5705	9662.6748
 
 ## Parallel Processing
 
-Currently D<sup>3</sup>E does't support multithreading, but the running time can be decreased by splitting an input file into a set of files and running analysis in parallel. There are two files in D<sup>3</sup>E folder for providing assistance: `D3ESplitData.py`, which splits an input file and `D3EMergeOutput.py` for merging a set of output files together.
+Currently D<sup>3</sup>E does not support multithreading, but the running time can be decreased by splitting an input file into a set of files and running analysis in parallel. There are two files in D<sup>3</sup>E folder for providing assistance: `D3ESplitData.py`, which splits an input file and `D3EMergeOutput.py` for merging a set of output files together.
 
 ### D3ESplitData.py
 
