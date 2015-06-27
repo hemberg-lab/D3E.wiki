@@ -50,7 +50,7 @@ D<sup3</sup> uses one of the following distribution comparison tests, specified 
 
 ## Output
 
-D<sup>3</sup>E produces a tabe as an output with the following columns:
+D<sup>3</sup>E produces a table as an output with the following columns:
 
 - Gene id : ID of a gene, that matches ID in the input file.
 - a, b, g : Parameter values of the fitted transcriptional bursting model.
