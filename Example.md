@@ -20,16 +20,16 @@ _Note: Input file can have more than two samples (labels) of cells._
 
 The control file is used to establish a significance level for the analysis. The idea is to split one of the cell samples into two and perform the analysis on the split sample which constitutes a negative control. The lowest p-value from analysis of the split sample will give a threshold that corresponds to the biological variation within a sample. Therefore, during analysis all genes with a p-value significantly smaller than the threshold can be considered differentially expressed (DE).
 
-A control file can be created by using `makeControl.py` which has the following syntax: 
+A control file can be created by using `D3EMakeContol.py` (NB! there is a typo in the name of the script! This should be fixed soon) which has the following syntax: 
 
 ```
-python makeControl inputFile outputFile label
+python D3EMakeContol inputFile outputFile label
 ```
 
 Hence in our case we run:
 
 ```
-python makeControl example.txt example_control.txt G1
+python D3EMakeContol example.txt example_control.txt G1
 ```
 
 which creates an `example_control.txt` by splitting `G1` sample into `G1_1` and `G1_2`:
