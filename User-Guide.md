@@ -47,6 +47,7 @@ D<sup3</sup> uses one of the following distribution comparison tests, specified 
 - Mode 0: Cramer-von Mises test 
 - Mode 1: Kolmogorov-Smirnov test
 - Mode 2: Anderson-Darling test
+- Mode 3: Likelihood ratio test
 
 ## Output
 
