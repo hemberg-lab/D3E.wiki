@@ -1,4 +1,4 @@
-##Running a Command Line Tool
+## Running a Command Line Tool
 
 To run D<sup>3</sup>E analysis please run D3ECmd.py:
 
@@ -21,7 +21,7 @@ python D3ECmd.py InputFile OutputFile Label1 Label2 [-h] [-m {0,1}] [-t {0,1,2}]
 - -n (--normalise) : if -n is set to 1, a normalization routine will be performed before analysis (default = 1)
 - -v (--verbose) : run in verbose mode (default) 
 
-##Input File Format
+## Input File Format
 
 D3ECmd.py accepts a tab-separated read-count table, where rows correspond to genes, and columns correspond to individual cells. The file should have a header row which has the following tab-separated format:
 
@@ -33,14 +33,14 @@ where L<sub>i</sub> are the cell type labels. Differential expression analysis c
 
 Each line should start with a gene ID, followed by a sequence of read-counts. Empty lines are ignored.
 
-##Run Modes
+## Run Modes
 
 D<sup3</sup> can run in two modes, specified by -m (--mode) option:
 
 - Mode 0 : Methods of moments is used to estimate parameters ( fast but less accurate )
 - Mode 1 : Bayesian inference is used to estimate parameters ( slow but more accurate, default )
 
-##Distribution comparison methods
+## Distribution comparison methods
 
 D<sup3</sup> uses one of the following distribution comparison tests, specified by -t (--test) option:
 
