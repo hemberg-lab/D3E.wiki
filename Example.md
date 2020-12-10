@@ -23,13 +23,13 @@ The control file is used to establish a significance level for the analysis. The
 A control file can be created by using `D3EMakeContol.py` (NB! there is a typo in the name of the script! This should be fixed soon) which has the following syntax: 
 
 ```
-python D3EMakeContol inputFile outputFile label
+python D3EMakeContol.py inputFile outputFile label
 ```
 
 Hence in our case we run:
 
 ```
-python D3EMakeContol example.txt example_control.txt G1
+python D3EMakeContol.py example.txt example_control.txt G1
 ```
 
 which creates an `example_control.txt` by splitting `G1` sample into `G1_1` and `G1_2`:
